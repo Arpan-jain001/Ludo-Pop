@@ -7,7 +7,7 @@ import * as Clipboard from 'expo-clipboard'
 import * as Haptics from 'expo-haptics'
 import * as Sharing from 'expo-sharing'
 import {File,Paths} from 'expo-file-system'
-import {supported,login} from './login'
+import {supported,login,LoginError} from './login'
 import bundle from './gameBundle'
 
 const host=process.env.EXPO_PUBLIC_API_URL?.trim().replace(/\/+$/,'') || ''
@@ -42,7 +42,7 @@ function Game(){
      await Share.share({message:'Join my Ludo Pop Friends room with code '+m.value})
      break
     case 'copy':
-     if(!/^[A-Z2-9]{6}$/.test(m.value))throw Error()
+     if(typeof m.value!=='string'||!/^([A-Z2-9]{6}|[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12})$/i.test(m.value))throw Error()
      await Clipboard.setStringAsync(m.value);break
     case 'share':{
      if(typeof m.value!=='string'||m.value.length>6000000||!m.value.startsWith('iVBORw0KGgo'))throw Error()
@@ -61,7 +61,10 @@ function Game(){
     default:throw Error()
    }
    inject('window.replyNative?.('+id+',true,'+JSON.stringify(result)+')')
-  }catch{if(id)inject('window.replyNative?.('+id+',false,"Action unavailable")')}
+  }catch(error){
+   const message=error instanceof LoginError?error.message:'Action unavailable'
+   if(id)inject('window.replyNative?.('+id+',false,'+JSON.stringify(message)+')')
+  }
  }
  return <SafeAreaView style={styles.full}>
   <StatusBar style="light"/>

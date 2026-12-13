@@ -14,6 +14,11 @@ export async function start(options = settings()) {
   let initialized = false
   const limits = guard(options)
   const server = createServer({ requestTimeout: 15000, headersTimeout: 10000 }, async (req, res) => {
+    // Distinguish the guest startup request from sign-in without logging credentials.
+    if (process.env.LOG_LEVEL !== 'error' && req.method === 'GET' && req.url === '/api/account') {
+      const auth = req.headers.authorization ? 'present' : 'absent'
+      res.once('finish', () => console.log(`GET /api/account authorization=${auth} status=${res.statusCode}`))
+    }
     function json(status, data) {
       res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
       res.end(JSON.stringify(data))

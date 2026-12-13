@@ -46,6 +46,8 @@ try {
     }).then((r) => r.json())
   assert.equal((await http('/health')).ok, true)
   assert.equal((await http('/ready')).ok, true)
+  let accountLogs = ''
+  server.stdout.on('data', (chunk) => { accountLogs += chunk })
   assert.equal(
     (await fetch('http://' + host + '/api/account', { headers: { authorization: 'Bearer bogus' } })).status,
     401,
@@ -132,6 +134,9 @@ try {
     await restored.call('leave', { room })
     assert((await a.call('poll', { room })).p[1].bot)
   }
+  assert.match(accountLogs, /GET \/api\/account authorization=absent status=200/)
+  assert.match(accountLogs, /GET \/api\/account authorization=present status=401/)
+  assert(!accountLogs.includes('bogus'))
   ms.sort((a, b) => a - b)
   console.log(
     'Loopback WS + HTTP, notifications, chat, takeover and stale rolls OK.',

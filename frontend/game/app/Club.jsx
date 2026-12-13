@@ -1,6 +1,6 @@
-import {api,google,logout} from './auth'
+import {api} from './auth'
 import {useState,useEffect} from 'react'
-import {Trophy,UserRound,Check,Crown,LogIn} from 'lucide-react'
+import {Trophy,Check} from 'lucide-react'
 import Token,{styles} from './Token'
 import {clean,colors,opposite} from '../lib/rules'
 export function Guests({n,start,kind}){
@@ -28,34 +28,6 @@ export function Guests({n,start,kind}){
  <div><input aria-label={'Guest '+(i+1)} autoComplete="off" value={a.name} maxLength={14} placeholder={'Player '+(i+1)} onChange={e=>change(i,{name:e.target.value})}/>
  <div className="swatches">{colors.map((c,k)=><button key={k} className={'c'+k} aria-label={c+' for player '+(i+1)} aria-pressed={a.color===k} onClick={()=>change(i,{color:k})}>{a.color===k&&<Check size={15}/>}</button>)}</div></div></div>)}</div>
  {error&&<p>{error}</p>}<button className="action yellow" onClick={go}>Start {kind==='snake'?'Snakes & Ladders':'Ludo'}</button><small>Names disappear when you leave the game or close the results.</small></>
-}
-export function Account({account:a,setAccount,privacy}){
- const [name,N]=useState(a.name||''),[error,E]=useState(''),[busy,B]=useState(false),[confirm,C]=useState(false)
- async function submit(body){
-  B(true);E('')
-  try{
-   if(!body)await google()
-   const r=await api('/api/account',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})
-   const v=await r.json()
-   if(!r.ok)return E(v.error)
-   if(v.deleted){await logout();return}
-   setAccount({...v,enabled:a.enabled});N(v.name);C(false)
-  }catch{E('Could not finish. Check your connection and try again.')}finally{B(false)}
- }
- return <div className="account"><div className="avatar">{a.name?a.name[0].toUpperCase():<UserRound size={39}/>}</div><h2>{a.name||(a.signedIn?'Create profile':'Player profile')}</h2>
- {!a.signedIn?<><p>Sign in to choose your name and track your World wins.</p>
- {a.enabled&&<button disabled={busy} className="action aqua" onClick={()=>submit()}>Continue with Google</button>}
- <small>{a.enabled?'New here? You can edit your nickname after sign-in.':'Guest play available. Google sign-in requires a configured Android build.'}</small></>:
- <><label>Account email · {a.provider}<input readOnly type="email" value={a.email||''} placeholder="Not supplied by provider"/></label>
- {a.playerId&&<small>Player ID · {a.playerId}</small>}
- <div className="stats">{['ludo','snake'].map(k=>{const r=a.stats?.find(v=>v.game===k);return <div key={k}>{k==='ludo'?'Ludo':'Snakes'}<strong>{r?.wins||0} wins</strong><small>{r?.games||0} games · {r?.winRate||0}%</small></div>})}</div>
- <details className="recent"><summary>Recent matches</summary>
- {a.history?.length?a.history.map((r,i)=><div key={i}><strong>{r.kind==='snake'?'Snakes':'Ludo'} · {r.mode}</strong><b>#{r.place}{r.players?' of '+r.players:''}</b><small>{r.endedAt?new Date(r.endedAt).toLocaleString():'Imported match'}</small></div>):<p>Finish an online match to see your results here.</p>}
- </details>
- <form onSubmit={e=>{e.preventDefault();submit({name})}}><label>Public player name<input required autoComplete="off" placeholder="Choose a nickname" maxLength={14} value={name} onChange={e=>N(e.target.value)}/></label><small>3–14 characters · Start with an English letter</small><button disabled={busy||name===a.name} className="action yellow">Save nickname</button></form>
- <button className="flat" disabled={busy} onClick={logout}>Log out</button>
- {a.name&&(confirm?<><p>Permanently delete this game account, its Firebase login and results? Your Google account stays intact.</p><button disabled={busy} onClick={()=>C(false)}>Cancel</button><button disabled={busy} onClick={()=>submit({deleteAccount:true})}>Yes, delete</button></>:<button className="fine" onClick={()=>C(true)}>Delete account</button>)}</>}
- {error&&<p>{error}</p>}<button className="fine" onClick={privacy}>Privacy policy</button></div>
 }
 export function Leaders({kind,account,open}){
  const [game,set]=useState(kind),[rows,R]=useState(null)

@@ -12,6 +12,7 @@
     "preview:bundle": "node build.mjs --preview",
     "prestart": "npm run bundle",
     "test": "npm run bundle && npm run check && node check.mjs",
+    "eas-build-pre-install": "node check-build-env.mjs",
     "eas-build-post-install": "npm run bundle"
   },
   "dependencies": {

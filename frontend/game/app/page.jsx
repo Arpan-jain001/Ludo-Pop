@@ -5,9 +5,10 @@ import {opposite,fresh,localGame,clean,move,tick,places,colors,speech} from '../
 import {Profile,Snake,Results} from './Extras'
 import {Dice,Seats} from './Seats'
 import {useMotion,useParty} from './Motion'
-import {Guests,Account,Leaders,Celebration,Garden,Serpent} from './Club'
+import {Guests,Leaders,Celebration,Garden,Serpent} from './Club'
 import Token from './Token'
-import {api,initAuth,live,disconnect} from './auth'
+import Account,{SnakeIcon} from './Account'
+import {api,live,disconnect} from './auth'
 import Board from './Board'
 import {Fair,Modes,Room,Settings} from './Festival'
 import {Island,Loading,Privacy} from './Studio'
@@ -48,7 +49,7 @@ export default function Play(){
  const [intro,I]=useState('splash'),[percent,P]=useState(0),[kind,J]=useState('ludo'),[color,A]=useState(0),[saved,V]=useState(false)
  const [vibrate,setVibrate]=useState(true)
  const audio=useRef(null),rattle=useRef(null)
- const [account,setAccount]=useState({name:'',signedIn:false})
+ const [account,setAccount]=useState(()=>({name:'',signedIn:false,enabled:!!globalThis.popGoogle}))
  const party=useParty(g,sound,tone)
  const [sending,sendBusy]=useState(false)
  const chatBusy=useRef(false),dirty=useRef(false),backgrounded=useRef(false)
@@ -200,7 +201,13 @@ export default function Play(){
   rattle.current.volume=.68
   localStorage.removeItem('popName')
   readyAudio()
-  initAuth().then(async enabled=>{const v=await (await api('/api/account')).json();setAccount({...v,enabled});if(v.signedIn){A(v.color);F(v.skin)}if(v.signedIn&&!v.name&&!localStorage.room&&!ref.current)M(m=>m||'account')}).catch(()=>{})
+  // Native sign-in availability is known even while the server is starting.
+  api('/api/account').then(r=>r.ok?r.json():null).then(v=>{
+   if(gone||!v?.signedIn)return
+   setAccount(prev=>prev.signedIn?prev:{...v,enabled:prev.enabled})
+   A(v.color);F(v.skin)
+   if(!v.name&&!localStorage.room&&!ref.current)M(m=>m||'account')
+  }).catch(()=>{})
   A([1,2,3].includes(+localStorage.popColor)?+localStorage.popColor:0)
   const background=e=>{
    backgrounded.current=e.detail
@@ -332,7 +339,7 @@ export default function Play(){
  {(offline||lost)&&!cpu&&!pass&&<div className="connection" role="status">{offline?'Offline · Local games available':g?'Reconnecting…':'Connection issue · Retry online play'}</div>}
  {!g?<section className="lobby"><div className="hero" key={kind}><div className="scene">{jungle?<Serpent/>:<Title/>}<Island jungle={jungle}/></div></div>
  <div className="menu">
- <div className="pick games">{['ludo','snake'].map((x,i)=><button key={x} aria-pressed={kind===x} onClick={()=>J(x)}>{i?<><svg viewBox="0 0 40 40" aria-hidden><path d="M5 31Q5 16 18 25T34 13" fill="none" stroke="#223147" strokeWidth="11" strokeLinecap="round"/><path d="M5 31Q5 16 18 25T34 13" fill="none" stroke="#80de61" strokeWidth="7" strokeLinecap="round"/><ellipse cx="26" cy="12" rx="11" ry="9" fill="#90e165" stroke="#223147" strokeWidth="2"/><circle cx="23" cy="10" r="2"/><circle cx="30" cy="10" r="2"/><path d="M15 13H8l-3-3m3 3-3 3" stroke="#ff4878" strokeWidth="3" fill="none"/></svg>Snakes &amp; Ladders</>:<><span className="miniBoard"/>Ludo</>}</button>)}</div>
+ <div className="pick games">{['ludo','snake'].map((x,i)=><button key={x} aria-pressed={kind===x} onClick={()=>J(x)}>{i?<><SnakeIcon/>Snakes &amp; Ladders</>:<><span className="miniBoard"/>Ludo</>}</button>)}</div>
  <Modes key={kind} busy={busy} open={openMode}/>
  <div className="menuFoot"><button onClick={()=>M('rules')}><CircleQuestionMark size={17}/>How to play</button><button onClick={changeMusic}>{music&&!blocked?<Volume2 size={17}/>:<VolumeX size={17}/>} {blocked&&music?'Tap for music':music?'Music on':'Music off'}</button></div>
  </div>
@@ -349,11 +356,11 @@ export default function Play(){
  {!cpu&&!pass&&<button onClick={()=>M('chat')}><MessageCircle size={21}/> {mute?'Muted':'Live chat'}{!mute&&latest&&now-latest.at<3600&&<i className="newChat"/>}</button>}
  </div>
  </section>}
- {modal&&<div className={modal==='chat'?'shade chatDock':'shade'} onClick={e=>{if(e.target===e.currentTarget&&!busy)close()}}><section className={'panel'+(setup||modal==='pass'?' setup':modal==='chat'?' chatPanel':'')} role="dialog" aria-modal={modal!=='chat'}>
+ {modal&&<div className={modal==='chat'?'shade chatDock':'shade'} onClick={e=>{if(e.target===e.currentTarget&&!busy)close()}}><section className={'panel'+(setup||modal==='pass'?' setup':modal==='chat'?' chatPanel':modal==='account'?' accountPanel':'')} role="dialog" aria-modal={modal!=='chat'}>
  <button className="x" aria-label="Close" disabled={busy} onClick={close}><X/></button>
  {modal==='pass'&&<><h2>Pass &amp; Play</h2>{pick}<Guests n={n} kind={kind} start={guests=>{accept(localGame(guests,kind,Date.now()));M('')}}/></>}
  {modal==='privacy'&&<Privacy/>}
- {modal==='account'&&<Account privacy={()=>M('privacy')} account={account} setAccount={setAccount}/>}
+ {modal==='account'&&<Account color={color} skin={skin} privacy={()=>M('privacy')} account={account} setAccount={setAccount}/>}
  {modal==='leaders'&&<Leaders kind={kind} account={account} open={()=>M('account')}/>}
  {setup&&<><h2>{modal==='friends'?'Play with Friends':modal==='cpu'?'Computer':'Play with World'}</h2>
  {modal==='friends'&&<div className="pick roomTabs"><button disabled={busy} aria-pressed={!joining} onClick={()=>{setJoining(false);E('')}}>Create</button><button disabled={busy} aria-pressed={joining} onClick={()=>{setJoining(true);E('')}}>Join by code</button></div>}

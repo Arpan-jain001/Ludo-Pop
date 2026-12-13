@@ -61,7 +61,7 @@ main.festival.jungle{background:radial-gradient(ellipse at 54% 37%,#fee391 4%,#8
 .festival .shade .panel:not(.chatPanel) h2{padding-inline:23px;margin:5px 0 19px}
 .festival .panel h3{text-transform:uppercase;letter-spacing:1.5px;font-size:13px;color:var(--sun)}
 .festival .panel .x{border-radius:50%;width:37px;height:37px;top:14px;right:13px;z-index:2}
-.festival .panel .pick,.festival .tokens button,.festival .guest,.festival input,.festival .stats div,.festival .thread,.festival .messages,.festival .place,.festival .ranks>div{background:var(--well);color:#fff9e6;box-shadow:none}
+.festival .panel .pick,.festival .tokens button,.festival .guest,.festival input,.festival .thread,.festival .messages,.festival .place,.festival .ranks>div{background:var(--well);color:#fff9e6;box-shadow:none}
 .festival .panel .pick{border:1px solid var(--rimLight);border-radius:18px;padding:5px;gap:4px}
 .festival .panel .pick button{color:var(--ice);border-radius:13px;font-size:16px;min-height:42px}
 .festival .panel .pick button[aria-pressed=true]{color:var(--ink)}
@@ -81,9 +81,8 @@ main.festival.jungle{background:radial-gradient(ellipse at 54% 37%,#fee391 4%,#8
 .setting i{width:45px;border-radius:30px;padding:3px;background:#101632}
 .setting i:after{content:'';display:block;width:20px;height:20px;border-radius:50%;background:#fff7de;transition:translate .2s}
 .setting[aria-checked=true] i{background:#1db990}.setting[aria-checked=true] i:after{translate:19px}
-.festival .account .avatar,.festival .seal{background:radial-gradient(ellipse at 50% 0,#677fff,#283f90);border-radius:50%;width:72px;height:72px;margin:0 auto 18px;display:grid;place-items:center;box-shadow:0 0 0 4px #ffde79,0 8px #ab5930}
+.festival .seal{background:radial-gradient(ellipse at 50% 0,#677fff,#283f90);border-radius:50%;width:72px;height:72px;margin:0 auto 18px;display:grid;place-items:center;box-shadow:0 0 0 4px #ffde79,0 8px #ab5930}
 .seal svg{width:39px;height:39px;color:#fff1a2}
-.festival .account .fine{margin-top:10px;font-size:14px}
 .festival .ranks>div:first-child,.festival .place:first-of-type{border:1px solid var(--sun)}
 .festival .place{padding:9px 13px;text-align:left;min-height:50px}
 .festival .place strong{min-width:0;overflow-wrap:anywhere}
@@ -230,15 +229,10 @@ main.festival.jungle.playing{background:radial-gradient(ellipse at center,#2b966
 .festival .pawn.legal:active,.festival .playerDie.ready:active,.festival .quickRoll:active{scale:.94;transition:none}
 .festival .chatPanel{max-height:92dvh}
 .festival .rollCube{animation-duration:300ms}
-.festival .invite,.festival .safety button,.festival .recent summary{min-height:42px;border-radius:14px;background:#ffffff15;padding:10px 15px;color:#fff1ae}
+.festival .invite,.festival .safety button{min-height:42px;border-radius:14px;background:#ffffff15;padding:10px 15px;color:#fff1ae}
 .festival .invite{margin:10px auto}
 .festival .safety{display:flex;gap:6px;padding-top:4px}
 .festival .safety button{font-size:13px;min-height:36px;padding:6px 12px}
-.festival .recent{margin:12px 0;text-align:left}
-.festival .recent summary{cursor:pointer}
-.festival .recent>div{display:grid;grid-template-columns:1fr auto;gap:4px;padding:12px;border-bottom:1px solid #ffffff22}
-.festival .recent small{grid-column:1/-1}
-.festival .account label{overflow-wrap:anywhere}
 .festival .chatDock{position:relative;inset:auto;display:flex;pointer-events:none;backdrop-filter:none;background:none;padding:0 8px 12px;width:100%;justify-content:center}
 .festival .chatDock .chatPanel{pointer-events:auto;max-height:none;overflow:visible}
 .festival.playing:has(.chatDock){display:flex;flex-direction:column;justify-content:flex-start;align-items:center;overflow-y:auto;height:100dvh;padding-top:64px;gap:12px}

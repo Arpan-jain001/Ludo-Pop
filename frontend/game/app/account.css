@@ -1,0 +1,74 @@
+.festival .shade .accountPanel{
+ --glow:#7975ff70;
+ padding:0 clamp(14px,4vw,22px) 16px;
+ background:radial-gradient(ellipse 85% 215px at 50% 0,var(--glow),transparent),linear-gradient(165deg,var(--surface),var(--well));
+ border:1.5px solid #ffffff38;min-width:0
+}
+.festival.jungle .accountPanel{--glow:#1fc78566}
+.account{font-size:16px}
+.profileHero{position:relative;padding:24px 0 12px;isolation:isolate}
+.profileHero:before{content:"";position:absolute;inset:0 -12px;z-index:-1;background:repeating-conic-gradient(from 8deg at 50% 69px,#ffffff0c 0 10deg,transparent 10deg 22deg);mask-image:radial-gradient(ellipse,#000,transparent 72%)}
+.profileEmblem{position:relative;display:grid;place-items:center;height:96px;margin:auto;width:min(100%,265px)}
+.profileEmblem>svg{position:absolute;width:100%;filter:drop-shadow(0 3px 0 #160c3744)}
+.profileMedal{position:relative;width:86px;height:86px;padding:8px;border-radius:50%;background:radial-gradient(circle at 50% 25%,#fffde9,#ffd89b);border:4px solid #ffcd57;box-shadow:0 0 0 2px #fff1a8,0 5px 0 2px #b66331,0 10px 16px #08092666,inset 0 3px 3px #b2653f73}
+.festival .shade .panel.accountPanel h2{margin:12px 0 0;padding:0;font-size:clamp(23px,6.8vw,29px);overflow-wrap:anywhere;text-shadow:0 3px #060e3944}
+.festival .shade .panel.accountPanel .longNickname{font-size:clamp(18px,5.7vw,26px)}
+.account button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px}
+.account .profileBack,.festival .panel.accountPanel .x{position:absolute;top:12px;z-index:2;border-radius:50%;height:42px;width:42px;min-height:42px;background:#060a254d;box-shadow:none;border:1px solid #ffffff26}
+.account .profileBack{left:12px}
+.account .rename{margin:0 auto;color:var(--ice);font-size:14px}
+.profileTabs{display:flex;padding:4px;gap:4px;background:var(--well);border-radius:17px;border:1px solid var(--rimLight);margin:-4px 0 14px}
+.profileTabs button{flex:1;border-radius:13px;color:var(--ice);font-size:15px;padding:0 3px}
+.profileTabs [aria-pressed=true]{color:var(--ink);background:linear-gradient(#fff5d8,#ffe9a7);box-shadow:inset 0 -3px #e6bc72}
+.worldStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.worldCard{--accent:#ffcf64;background:linear-gradient(150deg,#7661e660,#494c9f33);border:1px solid #bbaaee45;border-radius:21px;padding:14px 8px}
+.snakeCard{--accent:#64edbd;background:linear-gradient(150deg,#12bb9755,#18878e29);border-color:#64edbd47}
+.worldCard strong{display:flex;align-items:center;justify-content:center;gap:7px;font-size:18px;height:30px}
+.account .miniBoard{display:block;width:24px;height:24px}
+.worldCard svg,.profileMatches svg{height:32px;width:32px}
+.winRing,.winRing>div{display:grid;place-items:center;align-content:center;border-radius:50%;aspect-ratio:1}
+.winRing{width:clamp(86px,24vw,101px);margin:14px auto;background:conic-gradient(var(--accent) var(--rate),#ffffff20 0);box-shadow:0 4px 12px #08092624}
+.winRing>div{width:86%;background:var(--well)}
+.winRing b{color:var(--accent);font-size:20px;letter-spacing:-.6px}
+.worldScores{display:grid;grid-template-columns:1fr 1fr;font-size:20px}
+.worldScores>div+div{border-left:1px solid #ffffff26}
+.festival .worldCard small{font-size:13px}
+.account .profileRow{width:100%;padding:12px 15px;min-height:50px;background:#ffffff0b;border:1px solid var(--rimLight);border-radius:16px;margin-top:14px;gap:11px;justify-content:start}
+.profileRow svg{color:var(--ice)}
+.profileRow svg+svg{margin-left:auto}
+.profileEmpty,.profileMatches{border:1px solid var(--rimLight);border-radius:20px;background:#ffffff09}
+.profileEmpty{display:grid;justify-items:center;align-content:center;gap:9px;padding:25px;min-height:210px}
+.profileEmpty svg{color:var(--sun)}
+.profileMatches{overflow:auto;max-height:clamp(175px,33dvh,280px);padding:0 12px}
+.profileMatches>div{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:8px;text-align:left;padding:14px 0}
+.profileMatches>div+div{border-top:1px solid var(--rimLight)}
+.profileMatches b{font-size:15px}
+.firstPlace{color:var(--sun)}
+.accountDetails,.account .profileEdit{display:block;text-align:left;margin:10px auto 0}
+.accountDetails{background:var(--well);padding:16px;border-radius:17px;overflow-wrap:anywhere}
+.accountDetails strong{display:block;margin:4px 0 17px}
+.profileId,.profileEdit label{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.profileId span{font:14px/1.4 monospace;user-select:all}
+.profileId button{color:var(--sun);min-width:44px;background:#ffffff0c;border-radius:14px}
+.profileEdit label span{color:var(--ice);font-size:14px}
+.profileEdit input{display:block;width:100%;margin:8px 0}
+.account .profileEdit .action{width:100%;margin-top:20px}
+.account .profileLink{margin:10px auto -4px;font-size:15px;color:var(--ice)}
+.account .danger,.profileError{color:#ffbcbf}
+.profileDelete,.profileError{border:1px solid #ffadb64d;background:#8a284938;border-radius:16px;margin:14px 0 0;padding:14px;font-size:15px}
+.profileDelete p{line-height:1.4;margin:8px 0 14px}
+.profileDelete>div{display:flex;gap:8px}
+.profileDelete button{background:#ffffff14;border-radius:13px;flex:1}
+.profileDelete button+button{background:#ffacb8;color:#511039}
+.profileGuest p{margin:0 auto 20px;line-height:1.45;max-width:310px;color:var(--ice)}
+@media(max-width:355px),(max-height:640px){
+ .profileHero{padding:12px 0 7px}
+ .profileEmblem{height:78px;width:200px}
+ .profileMedal{width:71px;height:71px;padding:6px}
+ .profileTabs button{font-size:14px;gap:4px}
+ .worldStats{gap:8px}
+ .worldCard{padding:9px 4px}
+ .winRing{margin:8px auto;width:82px}
+ .winRing b{font-size:18px}
+ .profileMatches>div{font-size:14px;gap:5px}
+}

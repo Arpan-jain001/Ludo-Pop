@@ -375,12 +375,6 @@ main.arcade:has(.lobby){background:radial-gradient(ellipse at 28% 38%,#904fe4,tr
 .loading button{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff60;background:#170e48aa;border-radius:24px;padding:11px 19px}
 .loading .bar i{background-size:48px 100%,100%;animation:shine .75s linear infinite}
 @keyframes shine{to{background-position:48px 0,0 0}}
-.account label,.account form{display:block;text-align:left;width:100%;font-size:16px}
-.account input{display:block;width:100%;margin:6px 0 15px;font-size:17px}
-.account .action{margin:16px 0;text-decoration:none;font-size:20px}
-.account .flat{margin:18px auto 10px}
-.avatar{margin:auto;display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:linear-gradient(140deg,#ac73fb,#432984);box-shadow:0 0 0 4px #ffe498,0 7px #a3552b;font-size:40px}
-.stats{display:flex;gap:10px}.stats div{flex:1;padding:14px 2px;background:#120f3544;border-radius:16px}.stats strong{display:block;color:#ffe46b;font-size:24px}
 .policy{text-align:left;font-size:16px;line-height:1.45}
 .policy h3{font-size:18px;letter-spacing:0;color:#ffea93;margin-bottom:4px}
 .arcade .board{container-type:inline-size;background:#bdb6c7;border:5px solid #fffae6;box-shadow:0 0 0 3px #f6b853,0 0 0 6px #491f50,0 7px 0 5px #bf6527,0 13px 0 4px #241041,0 20px 33px #170b46a6}

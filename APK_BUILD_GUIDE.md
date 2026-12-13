@@ -21,6 +21,8 @@ Expo prebuild generates native source. In a disposable copy after `npm ci` run `
 
 ## Configure EAS
 
+The mobile app reads its settings at build time. The local `frontend/.env` is excluded by `.easignore`. Set all three public values in the EAS environment used by the build. Preview and production check them before dependency installation. For the deployed Render service use `https://ludo-pop.onrender.com` as the origin. Rebuild and install the new APK after changing settings.
+
 Use the [Expo environment manager](https://docs.expo.dev/eas/environment-variables/manage/) or the commands below. Inspect existing values and only set missing or intentionally changed public values. Repeat with development, preview and production and the correct endpoint for each.
 
 ```powershell

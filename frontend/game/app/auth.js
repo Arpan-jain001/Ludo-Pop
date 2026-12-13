@@ -1,12 +1,14 @@
 // Session lives in Android SecureStore. Only short-lived ID tokens enter this page.
 let token='',expires=0,refresh
-export const initAuth=async()=>window.popGoogle
 async function session(op){
  const data=await window.nativeCall(op)
  token=data?.idToken||''
  expires=Date.now()+(Number(data?.expiresIn||3600)-90)*1000
 }
-export async function google(){await session('google')}
+export async function google(){
+ await session('google')
+ if(!token)throw Error('Google sign-in did not return a session.')
+}
 export async function logout(){await window.nativeCall('logout');token='';localStorage.removeItem('room');localStorage.removeItem('player');window.nativeCall('reset')}
 let socket,next=0,retry=0,attempt=0,opening
 const requests=new Map()
