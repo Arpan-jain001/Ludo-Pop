@@ -1,0 +1,16 @@
+node_modules/
+.expo/
+android/
+ios/
+dist/
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.pem
+credentials.json
+preview.html

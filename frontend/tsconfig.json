@@ -1,0 +1,7 @@
+{
+  "extends": "./node_modules/expo/tsconfig.base.json",
+  "compilerOptions": {
+    "strict": true
+  },
+  "include": ["*.tsx", "*.ts", "native/**/*.tsx", "native/**/*.ts", "expo-env.d.ts"]
+}

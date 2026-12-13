@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.sqlite*
+data/
+*.pem
+backups/
+*.key
+*.log
+*firebase-adminsdk*.json
+*service*account*.json

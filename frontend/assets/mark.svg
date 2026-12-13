@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fffe98"/><stop offset=".48" stop-color="#ffce24"/><stop offset="1" stop-color="#fb7508"/></linearGradient>
+<linearGradient id="ice" x2=".2" y2="1"><stop stop-color="white"/><stop offset=".7" stop-color="#fff6e2"/><stop offset="1" stop-color="#d1c4ff"/></linearGradient>
+<radialGradient id="ruby" cx=".33" cy=".17" r=".84"><stop stop-color="#ffad87"/><stop offset=".38" stop-color="#ff405f"/><stop offset=".82" stop-color="#d80055"/><stop offset="1" stop-color="#820043"/></radialGradient>
+<path id="spark" d="M0 -54 Q3 -5 44 0 Q4 5 0 54 Q-6 5 -44 0 Q-3 -6 0 -54" fill="#fff69d"/>
+</defs>
+<g stroke="#171449" stroke-linejoin="round" stroke-width="24">
+<g transform="translate(321 524) rotate(-15)">
+<rect x="-176" y="-164" width="382" height="386" rx="83" fill="#8563e9"/>
+<rect x="-185" y="-202" width="377" height="374" rx="79" fill="url(#ice)" stroke-width="17"/>
+<path d="M-156 -95 Q-156 -169 -96 -169 H83" fill="none" stroke="white" stroke-width="15" stroke-linecap="round"/>
+<g fill="#34256b" stroke="none"><circle cx="-92" cy="-111" r="37"/><circle cx="96" cy="-111" r="37"/><circle cy="-14" r="37"/><circle cx="-92" cy="80" r="37"/><circle cx="96" cy="80" r="37"/></g></g>
+<g transform="rotate(9 681 531)">
+<path d="M546 713 Q555 650 619 540 L749 540 Q795 634 816 718 Q712 804 546 713" fill="url(#ruby)"/>
+<rect x="496" y="681" width="368" height="121" rx="59" fill="url(#gold)"/>
+<path d="M533 714 Q687 748 829 709" fill="none" stroke="#fff69d" stroke-width="15"/>
+<circle cx="681" cy="452" r="158" fill="url(#ruby)"/>
+<ellipse cx="609" cy="421" rx="25" ry="43" transform="rotate(34 609 421)" fill="#fff" stroke="none"/>
+<path d="M539 337 L499 192 L607 242 L674 133 L755 241 L860 181 L827 334 Q682 287 539 337Z" fill="url(#gold)"/>
+<path d="M681 214 l32 43 -32 34 -32 -34Z" fill="#44f9da" stroke-width="11"/>
+</g></g>
+<use href="#spark" x="265" y="177"/><use href="#spark" x="912" y="550"/><use href="#spark" x="466" y="842"/>
+</svg>

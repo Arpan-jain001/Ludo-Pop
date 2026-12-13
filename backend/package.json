@@ -1,0 +1,30 @@
+{
+  "private": true,
+  "name": "ludo-pop-api",
+  "type": "module",
+  "engines": {
+    "node": ">=22.16"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "db:check": "node --env-file-if-exists=.env scripts/check-db.js",
+    "test": "node tests/run.js",
+    "test:browser": "node tests/browser.js",
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.js",
+    "start:local": "node --env-file-if-exists=.env scripts/local.js"
+  },
+  "dependencies": {
+    "jose": "^6.2.0",
+    "mongoose": "^9.13.4",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.0.0"
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "version": "8.2.11",
+      "disablePostinstall": true
+    }
+  }
+}
